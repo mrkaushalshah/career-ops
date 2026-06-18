@@ -29,6 +29,8 @@ If you are interacting with this repository via an Agent CLI:
 - `/career-ops scan` : Equivalent to running the scan command.
 - `/career-ops` : Displays the full help and all available commands.
 
+".\dashboard\career-dashboard.exe --path ." - Run this command in a cmd on the root directory to open the dashboard.
+
 
 career-ops -- Command Center
 
