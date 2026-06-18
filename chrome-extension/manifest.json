@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Career-Ops Assistant",
+  "version": "1.1.0",
+  "description": "Chrome Extension to tailor your resume (CV) in real-time based on job descriptions using Gemini/OpenAI APIs.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.woff2"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

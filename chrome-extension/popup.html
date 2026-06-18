@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career-Ops Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">🚀</div>
+        <div>
+          <h1>Career-Ops</h1>
+          <p class="subtitle">AI Job Evaluation Engine</p>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <span class="dot idle" id="status-dot"></span>
+        <span id="status-text">Ready</span>
+      </div>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="tab-tailor">
+        <span class="btn-icon">⚡</span> Evaluate
+      </button>
+      <button class="tab-btn" data-tab="tab-cv">
+        <span class="btn-icon">📄</span> Base CV
+      </button>
+      <button class="tab-btn" data-tab="tab-profile">
+        <span class="btn-icon">👤</span> Profile
+      </button>
+      <button class="tab-btn" data-tab="tab-api">
+        <span class="btn-icon">🔑</span> API Config
+      </button>
+    </nav>
+
+    <!-- Main Content Panels -->
+    <main class="panels-container">
+      
+      <!-- Panel 1: Tailor -->
+      <section class="panel active" id="tab-tailor">
+        <div class="form-group">
+          <label>Target Company & Role</label>
+          <div class="row-inputs">
+            <input type="text" id="company-name" placeholder="Company Name (e.g. OpenAI)">
+            <input type="text" id="role-title" placeholder="Role Title (e.g. AI Engineer)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="job-desc">Job Description Text</label>
+            <button class="action-btn text-btn" id="btn-scrape">
+              <span>🌐</span> Scrape Active Page
+            </button>
+          </div>
+          <textarea id="job-desc" placeholder="Paste the job description here, or click 'Scrape Active Page' to extract it from the current tab. If the page structure is complex, highlight the JD text before clicking scrape."></textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-btn" id="btn-tailor">
+            <span class="btn-glow"></span>
+            <span class="btn-content">Evaluate with Career-Ops</span>
+          </button>
+        </div>
+
+        <div class="log-container hidden" id="log-container">
+          <div class="log-header">
+            <span>Orchestration Logs</span>
+            <button class="clear-btn" id="btn-clear-logs">Clear</button>
+          </div>
+          <div class="log-body" id="log-body"></div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Base CV -->
+      <section class="panel" id="tab-cv">
+        <div class="panel-header">
+          <h2>Base CV (Source of Truth)</h2>
+          <p>This markdown content represents your complete work history, skills, and projects. The AI will tailor this base to match the JD.</p>
+        </div>
+        <div class="form-group flex-expand">
+          <textarea id="base-cv" class="monospace-editor" placeholder="# Your Name&#10;&#10;**Your Title | Core Skills**&#10;&#10;## Professional Summary..."></textarea>
+        </div>
+        <div class="action-row">
+          <button class="secondary-btn" id="btn-save-cv">Save Base CV</button>
+          <span class="toast-message" id="toast-cv-saved">Saved!</span>
+        </div>
+      </section>
+
+      <!-- Panel 3: Profile Settings -->
+      <section class="panel" id="tab-profile">
+        <div class="panel-header">
+          <h2>Candidate Contact Info</h2>
+          <p>These values will populate the header placeholders in your CV template.</p>
+        </div>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="prof-name">Full Name</label>
+            <input type="text" id="prof-name" placeholder="Jane Smith">
+          </div>
+          <div class="form-group">
+            <label for="prof-email">Email Address</label>
+            <input type="email" id="prof-email" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label for="prof-phone">Phone Number</label>
+            <input type="text" id="prof-phone" placeholder="+1-555-0123">
+          </div>
+          <div class="form-group">
+            <label for="prof-location">Location (City, State/Country)</label>
+            <input type="text" id="prof-location" placeholder="San Francisco, CA">
+          </div>
+          <div class="form-group">
+            <label for="prof-linkedin-url">LinkedIn URL</label>
+            <input type="text" id="prof-linkedin-url" placeholder="https://linkedin.com/in/username">
+          </div>
+          <div class="form-group">
+            <label for="prof-linkedin-display">LinkedIn Display Text</label>
+            <input type="text" id="prof-linkedin-display" placeholder="linkedin.com/in/username">
+          </div>
+          <div class="form-group">
+            <label for="prof-portfolio-url">Portfolio URL</label>
+            <input type="text" id="prof-portfolio-url" placeholder="https://janesmith.dev">
+          </div>
+          <div class="form-group">
+            <label for="prof-portfolio-display">Portfolio Display Text</label>
+            <input type="text" id="prof-portfolio-display" placeholder="janesmith.dev">
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="secondary-btn" id="btn-save-profile">Save Profile Settings</button>
+          <span class="toast-message" id="toast-profile-saved">Saved!</span>
+        </div>
+      </section>
+
+      <!-- Panel 4: API Config -->
+      <section class="panel" id="tab-api">
+        <div class="panel-header">
+          <h2>API & LLM Configuration</h2>
+          <p>Set up your API endpoints. The extension queries the API directly from your browser (100% private).</p>
+        </div>
+
+        <div class="form-group">
+          <label for="api-provider">LLM Provider</label>
+          <select id="api-provider">
+            <option value="gemini">Google Gemini API (Recommended - Free Tier available)</option>
+            <option value="openai">OpenAI API</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="api-key">API Key</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="api-key" placeholder="AIStudio or OpenAI Key">
+            <button class="toggle-password" type="button" id="btn-toggle-api-key">👁️</button>
+          </div>
+          <p class="input-hint">Your API Key is saved locally in your browser storage.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="api-model">Model Name</label>
+          <select id="api-model">
+            <!-- Populated dynamically based on provider -->
+          </select>
+        </div>
+
+        <div class="action-row">
+          <button class="secondary-btn" id="btn-save-api">Save Configuration</button>
+          <span class="toast-message" id="toast-api-saved">Saved!</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
