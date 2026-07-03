@@ -74,7 +74,7 @@ Return a JSON object matching this structure:
     "SECTION_SUMMARY": "Professional Summary",
     "SUMMARY_TEXT": "Clean HTML/text of summary from cv.md",
     "SECTION_COMPETENCIES": "Core Competencies",
-    "COMPETENCIES": "HTML string containing competency tags like <span class=\\"competency-tag\\">Skill</span> for the top 8 skills",
+    "COMPETENCIES": "HTML string containing the competencies from the Core Competencies section in cv.md. Render each competency as a tag like <span class=\\"competency-tag\\">Competency</span>, and separate consecutive tags with the pipe character ' | ' (outside the span tags) to prevent ATS run-on parsing issues, e.g. <span class=\\"competency-tag\\">Full-Stack Development</span> | <span class=\\"competency-tag\\">SaaS Architecture</span> | ...",
     "SECTION_EXPERIENCE": "Work Experience",
     "EXPERIENCE": "HTML string of all work experience from cv.md. Each role must use:
       <div class=\\"job\\">
@@ -119,6 +119,8 @@ Return a JSON object matching this structure:
     "EMAIL_DISPLAY": "escaped email for display",
     "LINKEDIN_URL": "full LinkedIn URL with https://",
     "LINKEDIN_DISPLAY": "LinkedIn display text",
+    "PORTFOLIO_URL": "full Portfolio URL with https://",
+    "PORTFOLIO_DISPLAY": "Portfolio display text",
     "GITHUB_URL": "full GitHub URL with https://",
     "GITHUB_DISPLAY": "GitHub display text",
     "EDUCATION": "LaTeX code for education using \\\\resumeSubheading",
@@ -165,12 +167,13 @@ try {
   }
 
   responseData = JSON.parse(responseJson.choices[0].message.content);
+  console.log('✅ Structure received from OpenAI.');
 } catch (err) {
-  console.error('❌ OpenAI API error:', err.message);
-  process.exit(1);
+  console.warn(`⚠️ OpenAI API error: ${err.message}`);
+  console.log('💡 Falling back to offline CV compiler...');
+  responseData = compileCvLocally(cvMd, profile);
+  console.log('✅ Compiled structure offline successfully.');
 }
-
-console.log('✅ Structure received from OpenAI.');
 
 // Helper to escape LaTeX special characters
 function escapeLatex(str) {
@@ -241,6 +244,11 @@ if (!responseData.html.CERTIFICATIONS) {
   compiledHtml = compiledHtml.replace(/<!-- CERTIFICATIONS -->[\s\S]*?<\/div>\s*<\/div>/g, '');
 }
 
+// Remove empty sections like projects if empty
+if (!responseData.html.PROJECTS || responseData.html.PROJECTS.trim() === '') {
+  compiledHtml = compiledHtml.replace(/<!-- PROJECTS -->[\s\S]*?<\/div>\s*<\/div>/g, '');
+}
+
 const htmlOutPath = join(PATHS.outputDir, 'cv-kaushal-shah-generic.html');
 writeFileSync(htmlOutPath, compiledHtml, 'utf-8');
 console.log(`💾 Saved HTML CV to: ${htmlOutPath}`);
@@ -251,6 +259,18 @@ let compiledTex = texTemplate;
 for (const [key, val] of Object.entries(responseData.latex)) {
   compiledTex = compiledTex.replaceAll(`{{${key}}}`, val);
 }
+
+// Remove empty sections like projects if empty in LaTeX
+if (!responseData.latex.PROJECTS || responseData.latex.PROJECTS.trim() === '') {
+  compiledTex = compiledTex.replace(/%%%%%%%%%%%%%%%%%%%%%%%%%%%%  PROJECTS  %%%%%%%%%%%%%%%%%%%%%%%%%%%%[\s\S]*?\\resumeSubHeadingListEnd/g, '');
+}
+
+// Clean up LLM-generated backslash escape mistakes in LaTeX
+compiledTex = compiledTex.replace(/\\(text|ext)?backslash\\%/g, '\\%')
+                         .replace(/\\(text|ext)?backslash\\#/g, '\\#')
+                         .replace(/\\(text|ext)?backslash\\_/g, '\\_')
+                         .replace(/\\(text|ext)?backslash\\&/g, '\\&')
+                         .replace(/\\(text|ext)?backslash\\\$/g, '\\$');
 
 const texOutPath = join(PATHS.outputDir, 'cv-kaushal-shah-generic.tex');
 writeFileSync(texOutPath, compiledTex, 'utf-8');
@@ -277,3 +297,229 @@ try {
 }
 
 console.log('🎉 Generic CV compilation complete!');
+
+function compileCvLocally(cvMd, profile) {
+  const candidate = profile.candidate || {};
+  const name = candidate.name || "Kaushal Shah";
+  const phone = candidate.phone || "+91 99744 42525";
+  const email = candidate.email || "kaushalshah750@gmail.com";
+  const linkedinUrl = candidate.linkedin || "https://linkedin.com/in/mrkaushalshah";
+  const linkedinDisplay = linkedinUrl.replace(/^https?:\/\//, '');
+  const portfolioUrl = candidate.portfolio || "https://mrkaushalshah.com";
+  const portfolioDisplay = portfolioUrl.replace(/^https?:\/\//, '');
+  const location = candidate.location || "Pune, Maharashtra, India";
+  
+  // Summary
+  const summaryMatch = cvMd.match(/## Professional Summary\s*\n\n([\s\S]*?)(?=\n\n---|\n\n##)/);
+  const summaryText = summaryMatch ? `<p>${summaryMatch[1].trim()}</p>` : "";
+  
+  // Competencies
+  const competenciesMatch = cvMd.match(/## Core Competencies\s*\n\n([\s\S]*?)(?=\n\n---|\n\n##)/);
+  let htmlCompetencies = "";
+  if (competenciesMatch) {
+    const items = competenciesMatch[1].split('|').map(s => s.trim()).filter(Boolean);
+    htmlCompetencies = items.map(item => `<span class="competency-tag">${item}</span>`).join(' | ');
+  }
+  
+  // Work Experience HTML & LaTeX
+  const expMatch = cvMd.match(/## Work Experience\s*\n\n([\s\S]*?)(?=\n\n---|\n\n##\s)/);
+  let htmlExperience = "";
+  let latexExperience = "";
+  
+  if (expMatch) {
+    const content = expMatch[1];
+    const jobs = [];
+    const jobBlocks = content.split(/\n### /);
+    
+    for (let block of jobBlocks) {
+      block = block.trim();
+      if (!block) continue;
+      
+      const lines = block.split('\n');
+      const headerLine = lines[0].trim();
+      const cleanHeader = headerLine.replace(/^###\s*/, '');
+      const parts = cleanHeader.split('|').map(s => s.trim());
+      const role = parts[0] || "";
+      const company = parts[1] || "";
+      
+      let dateRange = "";
+      let jobLoc = "";
+      if (lines[1]) {
+        const detailsLine = lines[1].trim();
+        const detailsMatch = detailsLine.match(/\*\*(.*?)\*\*\s*(?:·|·)\s*(.*)/);
+        if (detailsMatch) {
+          dateRange = detailsMatch[1].trim();
+          jobLoc = detailsMatch[2].trim();
+        } else {
+          dateRange = detailsLine.replace(/\*\*/g, '').trim();
+        }
+      }
+      
+      const bullets = [];
+      for (let i = 2; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (line.startsWith('-')) {
+          bullets.push(line.substring(1).trim());
+        }
+      }
+      
+      jobs.push({ role, company, dateRange, location: jobLoc, bullets });
+    }
+    
+    // Build HTML
+    for (const job of jobs) {
+      htmlExperience += `    <div class="job">\n`;
+      htmlExperience += `        <div class="job-header">\n`;
+      htmlExperience += `          <span class="job-company">${job.company}</span>\n`;
+      htmlExperience += `          <span class="job-period">${job.dateRange}</span>\n`;
+      htmlExperience += `        </div>\n`;
+      htmlExperience += `        <div class="job-role">${job.role} <span class="job-location">| ${job.location}</span></div>\n`;
+      htmlExperience += `        <ul>\n`;
+      for (const bullet of job.bullets) {
+        const cleanBullet = bullet.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                                  .replace(/&/g, '&amp;')
+                                  .replace(/</g, '&lt;')
+                                  .replace(/>/g, '&gt;');
+        // Restore strong tags
+        const finalBullet = cleanBullet.replace(/&lt;strong&gt;(.*?)&lt;\/strong&gt;/g, '<strong>$1</strong>');
+        htmlExperience += `          <li>${finalBullet}</li>\n`;
+      }
+      htmlExperience += `        </ul>\n`;
+      htmlExperience += `      </div>\n`;
+    }
+    
+    // Build LaTeX
+    for (const job of jobs) {
+      const escapedCompany = escapeLatex(job.company);
+      const escapedRole = escapeLatex(job.role);
+      const escapedLocation = escapeLatex(job.location);
+      const escapedDateRange = escapeLatex(job.dateRange).replace(/–|—/g, '--');
+      
+      latexExperience += `  \\resumeSubheading{${escapedRole}}{${escapedCompany}}{${escapedDateRange}}{${escapedLocation}}\n`;
+      latexExperience += `  \\resumeItemListStart\n`;
+      for (const bullet of job.bullets) {
+        let cleanBullet = bullet.replace(/\*\*(.*?)\*\*/g, '\\textbf{$1}');
+        cleanBullet = escapeLatex(cleanBullet);
+        latexExperience += `    \\resumeItem{${cleanBullet}}\n`;
+      }
+      latexExperience += `  \\resumeItemListEnd\n\n`;
+    }
+  }
+  
+  // Education HTML & LaTeX
+  const eduMatch = cvMd.match(/## Education\s*\n\n([\s\S]*?)(?=\n\n---|\n\n##|$)/);
+  let htmlEducation = "";
+  let latexEducation = "";
+  if (eduMatch) {
+    const line = eduMatch[1].trim();
+    const parts = line.split(',').map(s => s.trim());
+    let degree = parts[0] || "";
+    let rest = parts.slice(1).join(', ');
+    
+    const yearMatch = rest.match(/(.*?)\s*(?:—|--|-)\s*(\d{4})/);
+    let institution = rest;
+    let year = "";
+    if (yearMatch) {
+      institution = yearMatch[1].trim();
+      year = yearMatch[2].trim();
+    }
+    
+    htmlEducation = `      <div class="edu-item">
+        <div class="edu-header">
+          <span class="edu-title">${degree}</span>
+          <span class="edu-year">${institution} — ${year}</span>
+        </div>
+      </div>`;
+      
+    const escapedDegree = escapeLatex(degree);
+    const escapedInstitution = escapeLatex(institution);
+    const escapedYear = escapeLatex(year);
+    latexEducation = `  \\resumeSubheading{${escapedDegree}}{${escapedInstitution}}{${escapedYear}}{}`;
+  }
+  
+  // Skills HTML & LaTeX
+  const skillsMatch = cvMd.match(/## Technical Skills\s*\n\n([\s\S]*?)$/);
+  let htmlSkills = "";
+  let latexSkills = "";
+  if (skillsMatch) {
+    const lines = skillsMatch[1].split('\n');
+    const skills = [];
+    for (const line of lines) {
+      const cleanLine = line.trim();
+      if (!cleanLine.startsWith('|')) continue;
+      if (cleanLine.includes('Category |') || cleanLine.includes('---|')) continue;
+      
+      const parts = cleanLine.split('|').map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        const category = parts[0].replace(/\*\*/g, '').replace(/:$/, '').trim();
+        const items = parts[1].trim();
+        skills.push({ category, items });
+      }
+    }
+    
+    htmlSkills = `      <div class="skills-grid">\n`;
+    for (const skill of skills) {
+      htmlSkills += `        <div class="skill-item"><span class="skill-category">${skill.category}:</span> ${skill.items}</div>\n`;
+    }
+    htmlSkills += `      </div>`;
+    
+    for (const skill of skills) {
+      const escapedCategory = escapeLatex(skill.category);
+      const escapedItems = escapeLatex(skill.items);
+      latexSkills += `  \\textbf{${escapedCategory}}{: ${escapedItems}} \\\\\n`;
+    }
+    latexSkills = latexSkills.trim().replace(/\\\\$/, '');
+  }
+
+  // LaTeX Contact line
+  const escapedName = escapeLatex(name).toUpperCase();
+  const escapedPhone = escapeLatex(phone);
+  const escapedEmail = escapeLatex(email);
+  const escapedLocation = escapeLatex(location);
+  const contactLine = `${escapedPhone} \\\\textbullet\\\\ ${escapedLocation} \\\\textbullet\\\\ ${escapedEmail}`;
+
+  return {
+    html: {
+      LANG: "en",
+      PAGE_WIDTH: "210mm",
+      NAME: name,
+      PHONE: phone,
+      EMAIL: email,
+      LINKEDIN_URL: linkedinUrl,
+      LINKEDIN_DISPLAY: linkedinDisplay,
+      PORTFOLIO_URL: portfolioUrl,
+      PORTFOLIO_DISPLAY: portfolioDisplay,
+      LOCATION: location,
+      SECTION_SUMMARY: "Professional Summary",
+      SUMMARY_TEXT: summaryText,
+      SECTION_COMPETENCIES: "Core Competencies",
+      COMPETENCIES: htmlCompetencies,
+      SECTION_EXPERIENCE: "Work Experience",
+      EXPERIENCE: htmlExperience,
+      SECTION_PROJECTS: "Key Projects",
+      PROJECTS: "",
+      SECTION_EDUCATION: "Education",
+      EDUCATION: htmlEducation,
+      SECTION_CERTIFICATIONS: "",
+      CERTIFICATIONS: "",
+      SECTION_SKILLS: "Technical Skills",
+      SKILLS: htmlSkills
+    },
+    latex: {
+      NAME: escapedName,
+      CONTACT_LINE: contactLine,
+      EMAIL_URL: email,
+      EMAIL_DISPLAY: escapedEmail,
+      LINKEDIN_URL: linkedinUrl,
+      LINKEDIN_DISPLAY: linkedinDisplay,
+      PORTFOLIO_URL: portfolioUrl,
+      PORTFOLIO_DISPLAY: portfolioDisplay,
+      GITHUB_URL: "https://github.com/mrkaushalshah",
+      GITHUB_DISPLAY: "github.com/mrkaushalshah",
+      EDUCATION: latexEducation,
+      EXPERIENCE: latexExperience,
+      PROJECTS: "",
+      SKILLS: latexSkills
+    }
+  };
+}

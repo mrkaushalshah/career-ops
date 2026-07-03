@@ -126,15 +126,47 @@ async function run() {
 
     } catch (err) {
       console.error(`⚠️  Scrape error for ${url}:`, err.message);
-      results.push({
-        url,
-        status: 'error',
-        error: err.message,
-        company: companyHint || 'Unknown',
-        role: titleHint || 'Unknown',
-      });
-      await page.close();
-      continue;
+      console.log('🔄  Attempting HTTP fetch fallback...');
+      try {
+        const response = await fetch(url, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+          }
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP fetch failed with status ${response.status}`);
+        }
+        const html = await response.text();
+        // Extract inner text by stripping tags
+        let cleanText = html
+          .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+          .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/&nbsp;/g, ' ')
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/\s+/g, ' ')
+          .trim();
+          
+        if (cleanText.length >= 200) {
+          jdText = cleanText;
+          console.log(`✅  HTTP fetch fallback successful! (${jdText.length} chars)`);
+        } else {
+          throw new Error('HTTP fallback fetched insufficient text.');
+        }
+      } catch (fallbackErr) {
+        console.error(`⚠️  HTTP fallback failed:`, fallbackErr.message);
+        results.push({
+          url,
+          status: 'error',
+          error: `${err.message} (HTTP fallback: ${fallbackErr.message})`,
+          company: companyHint || 'Unknown',
+          role: titleHint || 'Unknown',
+        });
+        await page.close();
+        continue;
+      }
     }
 
     await page.close();
