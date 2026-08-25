@@ -1,0 +1,1019 @@
+﻿
+≡ƒº¬ career-ops test suite
+
+1. Syntax checks
+  Γ£à analyze-patterns.mjs syntax OK
+  Γ£à archive-posting.mjs syntax OK
+  Γ£à build-cv-latex.mjs syntax OK
+  Γ£à build-dashboard.mjs syntax OK
+  Γ£à check-liveness.mjs syntax OK
+  Γ£à cv-sync-check.mjs syntax OK
+  Γ£à dedup-tracker.mjs syntax OK
+  Γ£à detect-reposts.mjs syntax OK
+  Γ£à detect-reposts.test.mjs syntax OK
+  Γ£à doctor.mjs syntax OK
+  Γ£à followup-cadence.mjs syntax OK
+  Γ£à gemini-eval.mjs syntax OK
+  Γ£à generate-cover-letter.mjs syntax OK
+  Γ£à generate-latex.mjs syntax OK
+  Γ£à generate-master-cv.mjs syntax OK
+  Γ£à generate-pdf.mjs syntax OK
+  Γ£à generate-tailored-cv.mjs syntax OK
+  Γ£à liveness-api.mjs syntax OK
+  Γ£à liveness-browser.mjs syntax OK
+  Γ£à liveness-core.mjs syntax OK
+  Γ£à match-star.mjs syntax OK
+  Γ£à merge-tracker.mjs syntax OK
+  Γ£à normalize-statuses.mjs syntax OK
+  Γ£à ollama-eval.mjs syntax OK
+  Γ£à openai-eval.mjs syntax OK
+  Γ£à openrouter-runner.mjs syntax OK
+  Γ£à plugin-audit.mjs syntax OK
+  Γ£à plugin-install.mjs syntax OK
+  Γ£à plugins.mjs syntax OK
+  Γ£à process-pipeline.mjs syntax OK
+  Γ£à reconcile-pipeline.mjs syntax OK
+  Γ£à reserve-report-num.mjs syntax OK
+  Γ£à role-matcher.mjs syntax OK
+  Γ£à scan-ats-full.mjs syntax OK
+  Γ£à scan.mjs syntax OK
+  Γ£à test-all.mjs syntax OK
+  Γ£à test-salary-filter.mjs syntax OK
+  Γ£à test-trust-validator.mjs syntax OK
+  Γ£à tracker-columns-tests.mjs syntax OK
+  Γ£à tracker-links.mjs syntax OK
+  Γ£à tracker-parse.mjs syntax OK
+  Γ£à tracker-utils.mjs syntax OK
+  Γ£à tracker.mjs syntax OK
+  Γ£à update-system.mjs syntax OK
+  Γ£à updater-migration-tests.mjs syntax OK
+  Γ£à validate-plugin-registry.mjs syntax OK
+  Γ£à validate-portals.mjs syntax OK
+  Γ£à validate-system-paths-coverage.mjs syntax OK
+  Γ£à verify-pipeline.mjs syntax OK
+  Γ£à verify-portals.mjs syntax OK
+
+2. Script execution (graceful on empty data)
+  Γ£à cv-sync-check.mjs runs OK
+  Γ£à verify-pipeline.mjs runs OK
+  Γ£à normalize-statuses.mjs --dry-run runs OK
+  Γ£à dedup-tracker.mjs --dry-run runs OK
+  Γ£à merge-tracker.mjs --dry-run runs OK
+  Γ£à reconcile-pipeline.mjs --dry-run runs OK
+  Γ£à analyze-patterns.mjs --self-test runs OK
+  Γ£à detect-reposts.mjs --self-test runs OK
+  Γ£à updater-migration-tests.mjs runs OK
+  Γ£à tracker-columns-tests.mjs runs OK
+  Γ£à validate-portals.mjs --file templates/portals.example.yml runs OK
+  Γ£à validate-system-paths-coverage.mjs --self-test runs OK
+  Γ¥î validate-system-paths-coverage.mjs crashed
+  Γ£à verify-portals.mjs --file .tmp-test-missing-portals.yml runs OK
+  Γ£à update-system.mjs check runs OK
+  Γ£à archive-posting.mjs --help runs OK
+
+3. Liveness classification
+  Γ£à Expired pages are not revived by nav/footer "Apply" text
+  Γ£à Visible apply controls still keep real job pages active
+  Γ£à Closed postings with "Applications have closed" banner are detected
+  Γ£à Cloudflare anti-bot challenge pages are uncertain, not expired
+  Γ£à HTTP 403 is treated as access-blocked (uncertain), not expired
+  Γ£à Polish "Aplikuj" apply control marks a loaded posting active
+  Γ£à resolveAtsApi maps a Greenhouse posting to its per-job API URL
+  Γ£à resolveAtsApi maps a Lever posting to its per-job API URL
+  Γ£à resolveAtsApi returns null for non-ATS URLs (ΓåÆ Playwright fallback)
+  Γ£à resolveAtsApi rejects non-numeric Greenhouse ids and non-https (SSRF guard)
+  Γ£à jitteredDelayMs returns 0 when disabled and stays in [base, 2*base)
+  Γ£à isChallengeResult flags only bot_challenge/access_blocked uncertains
+  Γ£à Headed fallback recovers a challenge-blocked page as active
+  Γ£à No fallback provider keeps the original challenge result
+  Γ£à Persistent challenge stays uncertain after headed retry (never upgraded to expired)
+  Γ£à Headless-only environment degrades to original challenge result
+  Γ£à SSRF guard blocks 12 known bypass vectors
+  Γ£à SSRF guard lets legitimate ATS URLs through
+  Γ£à SSRF guard rejects unsupported protocol
+
+4. Dashboard build
+  Γ£à Dashboard compiles
+
+5. Data contract validation
+  Γ£à System file exists: CLAUDE.md
+  Γ£à System file exists: CODEX.md
+  Γ£à System file exists: OPENCODE.md
+  Γ£à System file exists: VERSION
+  Γ£à System file exists: DATA_CONTRACT.md
+  Γ£à System file exists: docs/CODEX.md
+  Γ£à System file exists: modes/_shared.md
+  Γ£à System file exists: modes/_profile.template.md
+  Γ£à System file exists: modes/oferta.md
+  Γ£à System file exists: modes/pdf.md
+  Γ£à System file exists: modes/scan.md
+  Γ£à System file exists: modes/heuristics/recruiter-side.md
+  Γ£à System file exists: templates/states.yml
+  Γ£à System file exists: templates/cv-template.html
+  Γ£à System file exists: .claude/skills/career-ops/SKILL.md
+  Γ£à System file exists: .opencode/skills/career-ops/SKILL.md
+  Γ£à System file exists: .qwen/skills/career-ops/SKILL.md
+  Γ£à System file exists: .antigravitycli/skills/career-ops/SKILL.md
+  Γ£à System file exists: .grok/skills/career-ops/SKILL.md
+  Γ£à User file gitignored: config/profile.yml
+  Γ£à User file gitignored: modes/_profile.md
+  Γ£à User file gitignored: portals.yml
+  Γ£à Batch min-score gate returns before completed state update
+  Γ£à Batch resume treats min-score skipped offers as terminal
+  Γ£à Batch summary reports skipped offers separately from pending
+  Γ£à Batch runner does not depend on bc for score arithmetic
+  Γ£à Batch runner passes score values to awk via -v
+
+6. Personal data leak check
+  Γ£à No personal data leaks outside allowed files
+
+7. Absolute path check
+  Γ£à No absolute paths in code files
+
+7b. PDF render wait condition
+  Γ£à generate-pdf waits for load before rendering
+  Γ£à generate-pdf does not wait for networkidle
+  Γ£à generate-pdf threads reportNum/inputPath into renderHtmlToPdf
+  Γ£à renderHtmlToPdf reads manifest metadata from opts
+  Γ£à PDF manifest records repo-local source HTML paths
+  Γ£à PDF manifest leaves HTML column blank when source HTML is missing or outside the repo
+
+7c. Updater dashboard rebuild
+  Γ£à update-system rebuilds dashboard binary when dashboard Go sources change
+  Γ£à update-system preserves CODEX.md as a system-layer wrapper
+
+8. Mode file integrity
+  Γ£à Mode exists: _shared.md
+  Γ£à Mode exists: _profile.template.md
+  Γ£à Mode exists: oferta.md
+  Γ£à Mode exists: pdf.md
+  Γ£à Mode exists: scan.md
+  Γ£à Mode exists: batch.md
+  Γ£à Mode exists: apply.md
+  Γ£à Mode exists: auto-pipeline.md
+  Γ£à Mode exists: contacto.md
+  Γ£à Mode exists: deep.md
+  Γ£à Mode exists: ofertas.md
+  Γ£à Mode exists: pipeline.md
+  Γ£à Mode exists: project.md
+  Γ£à Mode exists: tracker.md
+  Γ£à Mode exists: training.md
+  Γ£à Mode exists: interview.md
+  Γ£à Mode exists: latex.md
+  Γ£à Mode exists: regional/eu-swe.md
+  Γ£à _shared.md references _profile.md
+  Γ£à .claude/skills/career-ops/SKILL.md exposes /career-ops latex in discovery menu
+  Γ£à .agents/skills/career-ops/SKILL.md exposes /career-ops latex in discovery menu
+  Γ£à apply mode includes liveness and role-match preflight gate
+  Γ£à eval modes (oferta/auto-pipeline) gate dead links before evaluation
+  Γ£à eval modes bound company/comp research to a non-recursive query budget (#1235)
+  Γ£à pipeline mode sweeps unconfirmed entries for liveness before processing
+
+9. Local parser contract
+  Γ£à scan.mjs guards company names before filtering
+  Γ£à scan.mjs falls back to ATS API when local parser fails
+  Γ£à local-parser provider module exists
+  Γ£à scan.mjs formatPipelineOffer appends location column (degrades to 3 cols when absent / non-string)
+  Γ£à scan.mjs formatPipelineOffer appends compensation column (forces empty location cell when needed)
+  Γ£à scan.mjs creates data/pipeline.md before appending offers on fresh installs (#1252)
+  Γ£à scan.md skips expensive levels after successful local parser
+  Γ£à Cohere parser example is not bundled as a runtime script
+  Γ£à portals example documents a generic local parser contract
+  Γ£à local-parser rejects a non-interpreter command (e.g. rm)
+  Γ£à local-parser rejects a script outside the project root
+  Γ£à local-parser accepts a whitelisted interpreter + an in-repo script
+  Γ£à local-parser rejects a non-URL careers_url before spawning (argument injection guard)
+  Γ£à local-parser rejects a company name that could be read as a flag
+  Γ£à local-parser rejects inline interpreter code (node -e ...)
+  Γ£à local-parser rejects interpreter options before the script (node --eval=ΓÇª script)
+  Γ£à local-parser accepts a company name with punctuation when {company} is unused
+  Γ£à scan-ats-full entryOnHost keeps canonical ATS hosts and drops others (SSRF guard)
+  Γ£à scan-ats-full classifyPostingDate: freshΓåÆkeep, oldΓåÆstale, no-dateΓåÆundated (the --include-undated gate)
+  Γ£à scan-ats-full sampleCompanies: alphabetical prefix by default; capped, membership-preserving, non-mutating on --shuffle
+  Γ£à tracker.mjs removeRowByNum: removes the matching row, preserves header/separator/other rows, no-op on miss
+
+10. Portals config validator
+  Γ£à validate-portals accepts a minimal valid portals file
+  Γ£à validate-portals accepts templates/portals.example.yml
+  Γ£à validate-portals rejects unknown explicit providers
+  Γ£à validate-portals rejects empty title/location keywords
+  Γ£à validate-portals warns on duplicate enabled company names
+  Γ£à validate-portals rejects empty content_filter keywords
+
+10b. Portal slug validator
+  Γ£à verify-portals derives slug candidates from a company name
+  Γ£à verify-portals recognizes ATS slugs and skips branded URLs
+  Γ£à verify-portals classifies live / empty / unresolved / non-ATS (disabled excluded)
+
+11. AGENTS.md integrity
+  Γ£à AGENTS.md has section: Data Contract
+  Γ£à AGENTS.md has section: Update Check
+  Γ£à AGENTS.md has section: Ethical Use
+  Γ£à AGENTS.md has section: Offer Verification
+  Γ£à AGENTS.md has section: Canonical States
+  Γ£à AGENTS.md has section: TSV Format
+  Γ£à AGENTS.md has section: First Run
+  Γ£à AGENTS.md has section: Onboarding
+
+11. CLI wrapper file integrity
+  Γ£à CLAUDE.md references AGENTS.md
+  Γ£à CODEX.md references AGENTS.md
+  Γ£à OPENCODE.md references AGENTS.md
+  Γ£à GEMINI.md is a no-op context guard for Antigravity
+  Γ£à CODEX.md imports AGENTS.md as a thin wrapper
+  Γ£à docs/CODEX.md is a complete Codex guide
+
+12. Skill symlink integrity
+  Γ£à Canonical skill resolves: .agents/skills/career-ops/SKILL.md
+  Γ£à .claude/skills/career-ops/SKILL.md is a materialized copy of canonical skill
+  Γ£à .opencode/skills/career-ops/SKILL.md is a materialized copy of canonical skill
+  Γ£à .qwen/skills/career-ops/SKILL.md is a materialized copy of canonical skill
+  Γ£à .antigravitycli/skills/career-ops/SKILL.md is a materialized copy of canonical skill
+  Γ£à .grok/skills/career-ops/SKILL.md is a materialized copy of canonical skill
+  Γ£à career-ops skill router documents the Codex invocation model
+
+12c. Codex documentation guidance
+  Γ£à README documents CODEX.md and Codex interactive/headless usage
+  Γ£à docs/SETUP.md explains the Codex invocation model
+  Γ£à AGENTS.md includes CODEX.md and Codex-specific command guidance
+
+12a. Skill entrypoint materialization
+  Γ£à update-system materializes pointer skill entrypoints
+  Γ£à materialized skill entrypoints match canonical content
+
+12b. Skill entrypoint bootstrap (npx / old releases)
+  Γ£à ensureSkillEntrypoints bootstraps all CLI skill entrypoints
+  Γ£à ensureSkillEntrypoints materializes canonical skill content
+  Γ£à relativeImportSpecifiers extracts relative imports, ignores bare/package (#1245)
+  Γ£à relativeImportSpecifiers picks up the live skill-entrypoints import (#1245)
+  Γ£à update-system skips skill materialization when canonical entrypoint is unreadable
+  Γ£à update-system skips non-file skill entrypoints while materializing valid pointers
+
+12c. Materialized skill index mode
+  Γ£à materialized skill entrypoints stage as regular files, not symlink blobs
+  Γ£à materialized skill blobs contain canonical skill content
+
+14. Version file
+  Γ£à VERSION is valid semver: 1.15.0
+
+12. archive-posting.mjs
+  Γ£à dry-run: company detected from boards.greenhouse.io
+  Γ£à dry-run: company detected from jobs.ashbyhq.com
+  Γ£à dry-run: company detected from jobs.lever.co
+  Γ£à dry-run: --company and --role overrides respected
+  Γ£à dry-run: local:jds/ reference and date emitted
+  Γ£à no-args: exits 0 (shows help)
+  Γ£à flag-without-url: exits non-zero (URL required)
+  Γ£à --company without URL: exits non-zero
+  Γ£à live archive: exited 0
+  Γ£à live archive: PDF has real content (216 KB)
+
+13. Location filter ΓÇö always_allow tier
+  Γ£à Brussels, Belgium passes (always_allow hit)
+  Γ£à Remote, Belgium or France passes (always_allow beats block)
+  Γ£à Paris, France is rejected (block still applies)
+  Γ£à empty location passes (unchanged semantics)
+  Γ£à case-insensitive match works
+  Γ£à without always_allow, block still wins (backward compatible)
+  Γ£à null locationFilter returns a pass-all filter (early-return path)
+  Γ£à always_allow as a bare string is wrapped to a single-item list
+  Γ£à non-string entries (null, numbers, undefined) are filtered out without crashing
+  Γ£à a block list with only non-string entries normalizes to [] (no false rejects)
+  Γ£à empty/whitespace always_allow entries are dropped (no pass-all via includes(""))
+  Γ£à whitespace-padded keywords still match after trim
+  Γ£à whitespace-only location passes (treated as missing)
+  Γ£à non-string location values (number, object, null, undefined) pass without throwing
+  Γ£à non-string locations are passed through to downstream evaluation, not silently dropped
+  Γ£à scan-history TTL rechecks old added URLs while permanent statuses stay deduped
+  Γ£à scan pipeline writer preserves row shape (optional location 4th col) without injected checkboxes or extra pipes
+  Γ£à scan-history writer preserves row shape and neutralizes spreadsheet formulas
+  Γ£à content_filter absent ΓåÆ all jobs pass
+  Γ£à content_filter passes empty/missing/non-string descriptions
+  Γ£à content_filter rejects descriptions containing a negative keyword
+  Γ£à content_filter requires a positive keyword when positives are set
+  Γ£à content_filter with only negatives blocks them and passes the rest
+  Γ£à content_filter matches case-insensitively
+
+11b. Title filter ΓÇö acronym word boundaries
+  Γ£à "COO" positive matches the standalone token in a title
+  Γ£à "COO" positive does NOT match "Coordinator" (no mid-word match)
+  Γ£à negative "COO" does not reject "Coordinator"
+  Γ£à negative "COO" still rejects a standalone "COO" title
+  Γ£à multi-word "head of" still matches by substring
+  Γ£à compileKeyword("cfo") is word-boundary anchored
+  Γ£à buildTitleFilter ignores non-string/empty keyword entries without crashing
+  Γ£à buildTitleFilter drops whitespace-only keywords instead of matching on spaces
+
+12. Follow-up cadence logic
+  Γ£à CLI still executes under the import.meta.url guard (emits result JSON)
+  Γ£à addDays advances a parsed date by N days (UTC)
+  Γ£à daysBetween counts whole days between two dates
+  Γ£à parseDate rejects malformed input and accepts ISO dates
+  Γ£à parseAppliedDate extracts "Applied YYYY-MM-DD" from notes
+  Γ£à parseAppliedDate is case-insensitive (APPLIED)
+  Γ£à parseAppliedDate takes the first applied date, not a later status date
+  Γ£à parseAppliedDate returns null when notes carry no applied date
+  Γ£à parseAppliedDate does not match inside "reapplied"
+  Γ£à normalizeStatus strips bold + trailing date and lowercases
+  Γ£à follow-up cadence reads profile.yml overrides
+  Γ£à follow-up cadence CLI override wins over profile applied_first
+  Γ£à follow-up cadence ignores malformed optional profile config
+  Γ£à computeUrgency: applied past applied_first ΓåÆ overdue
+  Γ£à computeUrgency: applied within window ΓåÆ waiting
+  Γ£à computeUrgency: applied at max follow-ups ΓåÆ cold
+  Γ£à computeUrgency: responded before responded_initial ΓåÆ urgent
+  Γ£à computeUrgency: interview past thank-you window ΓåÆ overdue
+  Γ£à computeNextFollowupDate: first applied follow-up = appDate + applied_first
+  Γ£à computeNextFollowupDate: cold (max follow-ups) ΓåÆ null
+  Γ£à computeNextFollowupDate: interview = appDate + interview_thankyou
+
+12. Provider ΓÇö workable
+  Γ£à workable.id is "workable"
+  Γ£à workable.detect() resolves apply.workable.com/<slug> ΓåÆ /jobs.md feed
+  Γ£à workable.detect() returns null for non-workable URLs
+  Γ£à parseWorkableMarkdown extracts 2 jobs from 2-row table
+  Γ£à parseWorkableMarkdown extracts title, location, company correctly
+  Γ£à parseWorkableMarkdown strips .md suffix from job URL
+  Γ£à empty input ΓåÆ empty result
+  Γ£à null input ΓåÆ empty result (no crash)
+  Γ£à workable.fetch() reaches fetchText on the happy path (allowed hostname)
+  Γ£à workable.fetch() rejects unresolvable careers_url before fetch
+  Γ£à workable.detect() rejects path-spoofed URLs (apply.workable.com in path, not hostname)
+  Γ£à workable.detect() returns null for non-string careers_url (42)
+  Γ£à parseWorkableMarkdown extracts URL from line-level regex (survives stray pipes in title)
+  Γ£à parseWorkableMarkdown drops off-domain and non-https [View] links
+
+13. Provider ΓÇö smartrecruiters
+  Γ£à smartrecruiters.id is "smartrecruiters"
+  Γ£à smartrecruiters.detect() resolves careers.smartrecruiters.com/<slug> ΓåÆ api URL
+  Γ£à smartrecruiters.detect() also handles jobs.smartrecruiters.com
+  Γ£à smartrecruiters.detect() returns null for non-SR URLs
+  Γ£à parseSmartRecruitersResponse extracts 3 jobs
+  Γ£à parseSmartRecruitersResponse uses fullLocation when present
+  Γ£à parseSmartRecruitersResponse builds location from city/country/remote when no fullLocation
+  Γ£à parseSmartRecruitersResponse rewrites api.smartrecruiters.com ΓåÆ jobs.smartrecruiters.com
+  Γ£à parseSmartRecruitersResponse falls back to synthetic URL when ref is missing
+  Γ£à empty {} input ΓåÆ empty result
+  Γ£à non-array content ΓåÆ empty result (no crash)
+  Γ£à smartrecruiters.detect() returns null for non-string careers_url (object)
+  Γ£à parseSmartRecruitersResponse returns url="" when both ref and id are missing
+  Γ£à smartrecruiters.detect() rejects path-spoofed URLs
+  Γ£à parseSmartRecruitersResponse rejects untrusted j.ref host (falls through to fallback)
+  Γ£à parseSmartRecruitersResponse slugifies the companyName for the fallback URL
+  Γ£à smartrecruiters.fetch() paginates and aggregates results (2 pages ΓåÆ 150 total)
+  Γ£à smartrecruiters.fetch() stops on the first empty page
+
+14. Provider ΓÇö recruitee
+  Γ£à recruitee.id is "recruitee"
+  Γ£à recruitee.detect() resolves <slug>.recruitee.com ΓåÆ api offers
+  Γ£à recruitee.detect() returns null for non-recruitee URLs
+  Γ£à parseRecruiteeResponse extracts 3 offers
+  Γ£à parseRecruiteeResponse prefers careers_url field over url
+  Γ£à parseRecruiteeResponse assembles city/country/remote when no location field
+  Γ£à parseRecruiteeResponse uses explicit location field when present
+  Γ£à empty {} ΓåÆ empty result
+  Γ£à null offers ΓåÆ empty result (no crash)
+  Γ£à recruitee.detect() returns null for non-string careers_url (null and 7)
+  Γ£à recruitee.detect() rejects path-spoofed URLs
+  Γ£à parseRecruiteeResponse keeps custom-domain https URLs, drops non-https and missing
+
+12. Tracker report-link normalization
+  Γ£à data/ layout: root-relative link rewritten to ../reports/...
+  Γ£à normalization is idempotent (no double-prefix on re-run)
+  Γ£à root layout: link stays root-relative reports/...
+  Γ£à non-report links (incl. URLs with embedded /reports/) are left untouched
+  Γ£à pipeline processed links are relative to data/pipeline.md (#1126)
+  Γ£à migration rewrites fixture tracker links to ../reports/...
+  Γ£à follow-up reportPath is repo-root relative for data/ tracker links (#1126)
+  Γ£à follow-up reportPath rejects links outside reports/ (#1126)
+
+≡ƒº¬ Testing shared role matcher and dedup-tracker safety...
+  Γ£à role matcher keeps Full Stack Engineer sibling teams distinct (#947)
+  Γ£à role matcher keeps short-acronym sibling teams distinct
+  Γ£à role matcher still uses short specialty acronyms for true overlaps
+  Γ£à dedup-tracker preserves distinct Full Stack Engineer sibling rows
+  Γ£à dedup-tracker preserves short-acronym sibling rows
+  Γ£à dedup-tracker still removes a real duplicate evaluated row
+  Γ£à dedup-tracker never removes Applied+ rows by fuzzy title match
+  Γ£à dedup-tracker handles duplicate tracker numbers using row-local line indexes
+
+≡ƒº¬ Testing dedup row rebuild preserves notes on no-trailing-pipe rows...
+  Γ£à dedup row rebuild preserves the notes column on rows without a trailing pipe
+
+≡ƒº¬ Testing shared tracker-utils rebuildRow()...
+  Γ£à rebuildRow round-trips a row that already has a trailing pipe
+  Γ£à rebuildRow preserves the notes cell on a row without a trailing pipe
+  Γ£à rebuildRow preserves extra columns (custom Location)
+
+≡ƒº¬ Testing shared tracker-parse column mapping...
+  Γ£à tracker-parse maps columns by header ΓÇö inserted Location column does not shift Score/Status
+  Γ£à tracker-parse still parses the legacy fixed layout correctly
+  Γ£à tracker-parse falls back to legacy map and rejects header/separator/non-rows
+
+≡ƒº¬ Testing dedup-tracker with an inserted Location column...
+  Γ£à dedup-tracker promotes the Status cell (not a fixed index) on a Location-column tracker
+
+≡ƒº¬ Testing merge-tracker fuzzy dedup (distinct roles vs reposts)...
+  Γ£à distinct roles with shared prefix kept as separate rows
+  Γ£à brand-token roles (#751: UberEats Feed vs Consumer Fulfillment) kept separate
+  Γ£à true repost still updates the existing row in place (4.4 ΓåÆ 4.5, no duplicate)
+
+≡ƒº¬ Testing merge-tracker report-number cross-company collision (#912)...
+  Γ£à report-number collision (#912): merged tracker has exactly 2 rows
+  Γ£à report-number collision (#912): existing OtherCo row left untouched (exact match)
+  Γ£à report-number collision (#912): NewCo appended as a new entry with correct data
+
+≡ƒº¬ Testing merge-tracker concurrent writes...
+  Γ£à concurrent merge processes both exited successfully
+  Γ£à concurrent tracker merges preserve rows from both processes
+
+12. Cold-start trigger (deterministic onboarding state)
+  Γ£à Virgin env ΓåÆ onboarding triggered (4 prerequisites missing)
+  Γ£à Provisioned env ΓåÆ no onboarding
+  Γ£à CLAUDE.md delegates onboarding state to doctor --json
+
+15. Tracker derived index (sync/query/export round-trip)
+  ΓÜá∩╕Å  node:sqlite unavailable (Node < 22.5) ΓÇö tracker index tests skipped
+
+12d. Playwright MCP detection warning
+  Γ£à doctor Playwright MCP guidance is agent-neutral and keeps conservative config detection
+  Γ£à No Playwright MCP config ΓåÆ warning surfaced
+  Γ£à Playwright MCP configured ΓåÆ no warning
+  Γ£à Playwright MCP configured via .claude/settings.local.json ΓåÆ no warning
+  Γ£à apply mode wording is agent-neutral
+
+15. Provider ΓÇö solidjobs
+  Γ£à solidjobs.id is "solidjobs"
+  Γ£à solidjobs.detect() matches valid API URL
+  Γ£à solidjobs.detect() rejects non-SolidJobs URL
+  Γ£à solidjobs.detect() rejects path-spoofed URLs
+  Γ£à solidjobs.detect() returns null for non-string careers_url (42)
+  Γ£à solidjobs.detect() returns null for missing careers_url
+  Γ£à solidjobs.fetch() returns 2 jobs from mock response
+  Γ£à solidjobs.fetch() uses j.company from API response
+  Γ£à solidjobs.fetch() joins locations array
+  Γ£à solidjobs.fetch() maps title and url correctly
+  Γ£à solidjobs.fetch() falls back to entry.name when j.company missing
+  Γ£à solidjobs.fetch() returns empty string for empty locations array
+  Γ£à solidjobs.fetch() rejects untrusted hostname (SSRF protection)
+  Γ£à solidjobs.fetch() throws on missing careers_url
+  Γ£à solidjobs.fetch() rejects HTTP URLs (HTTPS enforcement)
+  Γ£à solidjobs.fetch() rejects malformed URLs
+  Γ£à solidjobs.fetch() throws on bad API response (empty object)
+  Γ£à solidjobs.fetch() throws on bad API response (jobs: null)
+  Γ£à solidjobs.fetch() throws on bad API response (jobs: string)
+  Γ£à solidjobs.fetch() throws on bad API response (wrong key name)
+  Γ£à solidjobs.fetch() throws on bad API response (null response)
+  Γ£à solidjobs.fetch() filters out jobs with empty/missing url
+  Γ£à solidjobs.fetch() handles string locations
+  Γ£à solidjobs.detect() rejects solid.jobs URL with wrong path
+  Γ£à solidjobs.fetch() passes redirect:"error" to fetchJson
+  Γ£à solidjobs.fetch() skips malformed jobs members without crashing
+
+16. Provider ΓÇö SSRF redirect hardening (lever / ashby / workday)
+  Γ£à lever.fetch() passes redirect:"error"
+  Γ£à ashby.fetch() passes redirect:"error"
+  Γ£à workday.fetch() passes redirect:"error"
+
+15. URL rediscovery fallback
+  Γ£à extractCareersUrlDomain pulls hostname from a careers URL
+  Γ£à extractCareersUrlDomain returns null for missing careers_url
+  Γ£à extractCareersUrlDomain returns null for an unparseable URL
+  Γ£à pickRediscoveredUrl returns the first same-domain result
+  Γ£à pickRediscoveredUrl returns null when no result matches the domain
+  Γ£à pickRediscoveredUrl returns null for an empty result set
+  Γ£à pickRediscoveredUrl ignores uddg redirects from look-alike hosts
+  Γ£à pickRediscoveredUrl unwraps DuckDuckGo redirect links
+  Γ£à pickRediscoveredUrl rejects look-alike hostnames
+
+13. Batch rate-limit pause
+  Γ¥î Batch rate-limit pause test crashed: ENOENT: no such file or directory, open 'C:\Users\KAUSHAL\AppData\Local\Temp\co-batch-rate-62R679\batch\batch-state.tsv'
+
+15. Batch runner MCP isolation
+  Γ£à batch workers spawn with --strict-mcp-config (no inherited MCP)
+
+16. update-system SEMVER_RE
+  Γ£à SEMVER_RE parses Release Please component-prefixed tag (career-ops-v1.9.0 ΓåÆ 1.9.0)
+  Γ£à SEMVER_RE still parses plain v-prefixed and bare semver tags
+  Γ£à SEMVER_RE rejects non-semver input
+
+17. Cover letter greeting block
+  Γ£à Greeting renders as <p class="greeting"> above the opening
+  Γ£à Greeting text is HTML-escaped
+  Γ£à Omitted greeting leaves no salutation and no leftover token (backward compatible)
+
+18. Cover letter single-pass substitution
+  Γ£à Field values containing {{TOKEN}} are left literal (single-pass, not re-substituted)
+  Γ£à Known template tokens still substitute under single-pass
+
+19. Font inlining (data: URLs, #951)
+  Γ£à local ./fonts references are inlined as data: URLs
+  Γ£à missing font files keep their original reference
+  Γ£à path traversal outside fonts/ is not inlined
+  Γ£à absolute-path escape (./fonts//etc/passwd) is not inlined
+
+20. LaTeX validator i18n (localized sections + CJK guard)
+  Γ£à localized section titles validate (no spurious "Missing section")
+  Γ£à fewer than 4 sections is still flagged
+  Γ£à CJK content is rejected with guidance to use pdf mode
+
+21. CJK CV rendering (lang="ja" font fallback)
+  Γ£à cv-template.html has a lang="ja" body rule for CJK text
+  Γ£à lang="ja" rules name a concrete CJK font family
+
+22. Provider ΓÇö jobstreet
+  Γ£à jobstreet.id is "jobstreet"
+  Γ£à jobstreet.detect() returns null ΓÇö explicit provider only, no URL auto-detection
+  Γ£à parseJobstreetItem extracts title, url, company, location, postedAt correctly
+  Γ£à parseJobstreetItem preserves absolute URLs
+  Γ£à parseJobstreetItem returns null for items without title
+  Γ£à parseJobstreetItem returns null for items without jobUrl
+  Γ£à parseJobstreetItem rejects off-domain job URLs
+  Γ£à parseJobstreetItem(null) ΓåÆ null
+  Γ£à parseJobstreetItem(7) ΓåÆ null
+  Γ£à parseJobstreetItem uses fallback company when branding is absent
+  Γ£à jobstreet.fetch() returns parsed jobs
+  Γ£à jobstreet.fetch() handles empty results
+  Γ£à jobstreet.fetch() rejects untrusted hostnames
+  Γ£à jobstreet.fetch() handles null data field
+
+23. Provider ΓÇö glints
+  Γ£à glints.id is "glints"
+  Γ£à glints.detect() returns null ΓÇö explicit provider only, no URL auto-detection
+  Γ£à parseGlintsItem extracts title, url, company, location, postedAt correctly
+  Γ£à parseGlintsItem resolves relative URLs
+  Γ£à parseGlintsItem returns null for title-less items
+  Γ£à parseGlintsItem returns null for URL-less items
+  Γ£à parseGlintsItem rejects off-domain URLs
+  Γ£à parseGlintsItem accepts www.glints.com subdomain URLs
+  Γ£à parseGlintsItem(null) ΓåÆ null
+  Γ£à parseGlintsItem(number) ΓåÆ null
+  Γ£à parseGlintsItem uses fallback company when company.name is absent
+  Γ£à glints.fetch() returns parsed jobs via GraphQL
+  Γ£à glints.fetch() handles empty results
+  Γ£à glints.fetch() handles flat opportunities array response
+  Γ£à glints.fetch() rejects untrusted hostnames
+  Γ£à glints.fetch() throws on unexpected API response shape
+
+25. Provider ΓÇö arbeitsagentur
+  Γ£à arbeitsagentur.id is "arbeitsagentur"
+  Γ£à parseArbeitsagenturConfig applies defaults (umkreis 50, days 30, size 100)
+  Γ£à parseArbeitsagenturConfig trims keywords and drops empty/non-string entries
+  Γ£à parseArbeitsagenturConfig clamps umkreis/size/days and treats non-true remoteNationwide as false
+  Γ£à buildLocation joins ort/region and omits Germany
+  Γ£à buildLocation appends non-DE country
+  Γ£à buildLocation returns "" for missing/garbage input
+  Γ£à normalizeJob trims fields and URL-encodes refnr
+  Γ£à normalizeJob returns null without a refnr or title
+  Γ£à aa.fetch() dedups by refnr and strips refnr from output
+  Γ£à aa.fetch() sends the X-API-Key header
+  Γ£à aa.fetch() remoteNationwide keeps remote-titled wide hits and drops onsite ones
+  Γ£à parseArbeitsagenturConfig parses remoteMatch and clamps remoteMaxPages
+  Γ£à parseArbeitsagenturConfig defaults remoteMatch to "title" and remoteMaxPages to 1
+  Γ£à aa.fetch() remoteMatch:filter sends homeoffice=nv_true, paginates, and tags far-city remote roles
+  Γ£à aa.fetch() throws when no keywords are configured
+  Γ£à aa.fetch() throws when every keyword request fails (no silent empty)
+  Γ£à aa.fetch() does not throw when one keyword succeeds empty and another fails
+  Γ£à aa.fetch() preserves primary (Pass A) results when the remote pass (Pass B) fails
+
+24. Provider ΓÇö ibm
+  Γ£à ibm.id is "ibm"
+  Γ£à buildPostFilter({}) ΓåÆ no must terms
+  Γ£à buildPostFilter maps country ΓåÆ field_keyword_05 and categories ΓåÆ field_keyword_08 should[]
+  Γ£à buildPostFilter drops empty/non-string category entries
+  Γ£à parseIbmResponse extracts 2 jobs with company "IBM"
+  Γ£à parseIbmResponse joins location ┬╖ work mode
+  Γ£à parseIbmResponse omits the separator when work mode is absent
+  Γ£à parseIbmResponse drops title-less, url-less, and non-http(s) entries
+  Γ£à parseIbmResponse throws when hits.hits[] is missing
+  Γ£à ibm.fetch() paginates and stops on the first short page
+
+26. Provider ΓÇö bamboohr
+  Γ£à bamboohr.id is "bamboohr"
+  Γ£à bamboohr.detect() resolves <tenant>.bamboohr.com ΓåÆ /careers/list
+  Γ£à bamboohr.detect() honours explicit api: URL
+  Γ£à bamboohr.detect() returns null for non-bamboohr URLs
+  Γ£à bamboohr.detect() returns null for non-string careers_url (null and 7)
+  Γ£à bamboohr.detect() rejects path-spoofed URLs
+  Γ£à parseBambooHRResponse keeps rows with non-empty id + title, drops the rest
+  Γ£à parseBambooHRResponse drops blank/whitespace-id rows (no /careers/ URL)
+  Γ£à parseBambooHRResponse builds <origin>/careers/<id> URL
+  Γ£à parseBambooHRResponse joins city + state
+  Γ£à parseBambooHRResponse appends Remote when isRemote is set
+  Γ£à parseBambooHRResponse coerces numeric id to URL
+  Γ£à parseBambooHRResponse empty {} ΓåÆ []
+  Γ£à parseBambooHRResponse result:null ΓåÆ []
+  Γ£à bamboohr.fetch() calls /careers/list with redirect:error and returns parsed jobs
+
+27. ATS ligature suppression
+  Γ£à cv-template.html disables ligatures (font-variant-ligatures + font-feature-settings)
+  Γ£à resume-template.html disables ligatures (font-variant-ligatures + font-feature-settings)
+  Γ£à cover-letter-template.html disables ligatures (font-variant-ligatures + font-feature-settings)
+
+27. Provider ΓÇö breezy
+  Γ£à breezy.id is "breezy"
+  Γ£à breezy.detect() resolves <tenant>.breezy.hr ΓåÆ /json feed
+  Γ£à breezy.detect() honours an explicit api: URL
+  Γ£à breezy.detect() returns null for non-breezy URLs
+  Γ£à breezy.detect() returns null for non-string careers_url (null and 7)
+  Γ£à breezy.detect() rejects path-spoofed URLs
+  Γ£à parseBreezyResponse keeps 2 rows (drops missing/non-https url)
+  Γ£à parseBreezyResponse prefers ready-made location.name
+  Γ£à parseBreezyResponse parses published_date ΓåÆ postedAt
+  Γ£à parseBreezyResponse assembles city/state/country and appends Remote
+  Γ£à parseBreezyResponse omits postedAt when published_date is absent
+  Γ£à non-array payload ΓåÆ empty result (no crash)
+  Γ£à parseBreezyResponse does not double-append Remote
+
+28. Optional profile photo (opt-in, DACH/European, #264)
+  Γ£à cv-template.html defines a .cv-photo rule
+  Γ£à .cv-photo floats right (text wraps when present; absent ΓçÆ unchanged layout)
+  Γ£à cv-template.html exposes a {{PHOTO}} opt-in slot (empty by default)
+  Γ£à {{PHOTO}} slot precedes the header (outside .header ΓÇö keeps the photoless layout intact)
+  Γ£à default template has no active <img class="cv-photo"> (opt-in, not default)
+  Γ£à lang="ar" mirrors .cv-photo to the opposite corner
+  Γ£à resume-template.html defines a .cv-photo rule
+  Γ£à .cv-photo floats right in resume-template.html (text wraps when present; absent ΓçÆ unchanged layout)
+  Γ£à resume-template.html exposes a {{PHOTO}} opt-in slot (empty by default)
+  Γ£à {{PHOTO}} slot precedes the header in resume-template.html (outside .header ΓÇö keeps the photoless layout intact)
+  Γ£à default resume template has no active <img class="cv-photo"> (opt-in, not default)
+  Γ£à lang="ar" mirrors .cv-photo to the opposite corner in resume-template.html
+
+29. Custom instructions extension point (modes/_custom.md, #1198)
+  Γ£à modes/_custom.template.md exists (seed for the user custom-instructions file)
+  Γ£à modes/_custom.md is in USER_PATHS (custom rules survive update-system.mjs)
+  Γ£à modes/_custom.template.md is in SYSTEM_PATHS (shipped + updatable)
+  Γ£à CLAUDE.md routes custom rules to modes/_custom.md + seeds it from the template
+
+30. Provider ΓÇö comeet
+  Γ£à comeet.id is "comeet"
+  Γ£à comeet.detect() resolves an explicit api: URL and redacts the token
+  Γ£à comeet.detect() does not leak the real token in the DetectHit url
+  Γ£à comeet.detect() accepts a careers-api URL in careers_url
+  Γ£à comeet.detect() returns null for a branded careers page (no token)
+  Γ£à comeet.detect() returns null for non-comeet URLs
+  Γ£à comeet.detect() returns null for non-string url fields (null and 7)
+  Γ£à comeet.detect() rejects path-spoofed URLs
+  Γ£à comeet.detect() pins to www.comeet.co (rejects www.comeet.com)
+  Γ£à parseComeetResponse keeps 2 rows (drops missing/non-https url)
+  Γ£à parseComeetResponse maps name/location.name and appends Remote
+  Γ£à parseComeetResponse parses time_updated ΓåÆ postedAt
+  Γ£à parseComeetResponse falls back to url_comeet_hosted_page and omits absent postedAt
+  Γ£à non-array payload ΓåÆ empty result (no crash)
+  Γ£à parseComeetResponse does not double-append Remote
+  Γ£à parseComeetResponse skips null/non-object/blank-title rows and trims the title
+
+31. Provider ΓÇö personio
+  Γ£à personio.id is "personio"
+  Γ£à personio.detect() resolves <slug>.jobs.personio.de ΓåÆ /xml feed
+  Γ£à personio.detect() accepts the .com TLD variant
+  Γ£à personio.detect() returns null for non-personio URLs
+  Γ£à personio.detect() returns null for non-string careers_url (null and 7)
+  Γ£à personio.detect() rejects path-spoofed URLs
+  Γ£à personio.detect() rejects suffix-spoofed look-alike hosts
+  Γ£à parsePersonioXml keeps 2 positions (drops empty name + non-numeric id)
+  Γ£à parsePersonioXml decodes &amp; in the title
+  Γ£à parsePersonioXml builds the job URL from host + numeric id
+  Γ£à parsePersonioXml joins primary + additionalOffices
+  Γ£à parsePersonioXml parses createdAt ΓåÆ postedAt
+  Γ£à parsePersonioXml unwraps a CDATA name
+  Γ£à empty / non-string feed ΓåÆ empty result (no crash)
+  Γ£à parsePersonioXml ignores nested <jobDescriptions><name> + decodes numeric entity
+  Γ£à parsePersonioXml unwraps a CDATA <office>
+  Γ£à parsePersonioXml survives a literal </position> inside <jobDescriptions>
+  Γ£à personio.fetch() passes redirect:"error" to fetchText
+
+32. Provider - weworkremotely
+  Γ£à weworkremotely.id is "weworkremotely"
+  Γ£à weworkremotely.detect() claims explicit provider config
+  Γ£à weworkremotely.detect() ignores other provider ids
+  Γ£à parseWwrFeed keeps 2 items (drops missing/relative/off-host links)
+  Γ£à parseWwrFeed splits "Company: Role" titles
+  Γ£à parseWwrFeed maps <link> to url
+  Γ£à parseWwrFeed maps <region> to location
+  Γ£à parseWwrFeed parses pubDate -> postedAt
+  Γ£à parseWwrFeed falls back to entry name and decodes entities
+  Γ£à parseWwrFeed falls back to <category> when <region> is absent
+  Γ£à parseWwrFeed empty / non-string feed -> empty result (no crash)
+  Γ£à weworkremotely.fetch() requests the pinned RSS feed URL
+  Γ£à weworkremotely.fetch() passes redirect:"error" to fetchText
+  Γ£à provider: weworkremotely config returns normalized jobs
+
+33. Provider ΓÇö remotive
+  Γ£à remotive.id is "remotive"
+  Γ£à remotive.fetch() requests the board-wide feed URL
+  Γ£à remotive.fetch() passes redirect:"error" to fetchJson (SSRF guard)
+  Γ£à remotive.fetch() keeps 2 valid jobs (drops empty-title + non-absolute-url rows)
+  Γ£à remotive.fetch() returns the normalized { title, url, company, location } shape
+  Γ£à remotive.fetch() maps title/url/company_name/candidate_required_location for a full row
+  Γ£à remotive.fetch() trims whitespace from title and url
+  Γ£à remotive.fetch() falls back to entry.name when company_name is empty
+  Γ£à remotive.fetch() yields empty location when candidate_required_location is absent
+  Γ£à remotive.fetch() defaults company to "Remotive" when company_name and entry.name are both missing
+  Γ£à remotive.fetch() throws on unexpected API response shape
+
+34. Provider ΓÇö themuse
+  Γ£à themuse.id is "themuse"
+  Γ£à normalizeMuseJob maps name ΓåÆ title
+  Γ£à normalizeMuseJob maps refs.landing_page ΓåÆ url
+  Γ£à normalizeMuseJob maps company.name ΓåÆ company
+  Γ£à normalizeMuseJob maps locations[0].name ΓåÆ location
+  Γ£à normalizeMuseJob drops entries with empty title
+  Γ£à normalizeMuseJob drops entries with a non-absolute landing_page URL
+  Γ£à normalizeMuseJob returns empty location when locations array is empty
+  Γ£à normalizeMuseJob falls back to "The Muse" when company.name is missing
+  Γ£à normalizeMuseJob returns null for non-object inputs
+  Γ£à themuse.fetch() requests the correct API endpoint
+  Γ£à themuse.fetch() passes redirect:"error" to fetchJson
+  Γ£à themuse.fetch() normalizes 2 valid jobs (drops the empty-title entry)
+  Γ£à themuse.fetch() returns correct title and company for first result
+  Γ£à themuse.fetch() iterates all pages when page_count > 1
+  Γ£à themuse.fetch() aggregates results from all pages
+  Γ£à themuse.fetch() clamps page_count to 100 (prevents unbounded requests)
+  Γ£à themuse.fetch() ignores non-integer page_count (fetches only page 0)
+  Γ£à themuse.fetch() throws on unexpected API response shape
+
+35. Provider ΓÇö pinpoint
+  Γ£à pinpoint.id is "pinpoint"
+  Γ£à pinpoint.detect() resolves <slug>.pinpointhq.com ΓåÆ postings.json
+  Γ£à pinpoint.detect() ignores careers_url path and roots postings.json at the host
+  Γ£à pinpoint.detect() returns null for non-pinpoint URLs
+  Γ£à pinpoint.detect() returns null for non-string careers_url (null and 7)
+  Γ£à pinpoint.detect() rejects path-spoofed URLs
+  Γ£à pinpoint.detect() rejects non-https careers_url
+  Γ£à pinpoint.detect() rejects tenant labels that start or end with a hyphen
+  Γ£à pinpoint.detect() still accepts internal hyphens (acme-co.pinpointhq.com)
+  Γ£à parsePinpointResponse keeps 3 valid postings (drops empty-title / no-url / non-absolute / non-https)
+  Γ£à parsePinpointResponse returns the normalized { title, url, company, location } shape
+  Γ£à parsePinpointResponse maps title/url, sets company from entry name, prefers location.name
+  Γ£à parsePinpointResponse trims whitespace from title and url
+  Γ£à parsePinpointResponse assembles location from city/province when name is absent
+  Γ£à parsePinpointResponse yields empty location when the location object is absent
+  Γ£à parsePinpointResponse: empty {} ΓåÆ empty result
+  Γ£à parsePinpointResponse: null data ΓåÆ empty result (no crash)
+  Γ£à pinpoint.fetch() requests the derived postings.json URL
+  Γ£à pinpoint.fetch() passes redirect:"error" to fetchJson (SSRF guard)
+  Γ£à pinpoint.fetch() returns normalized jobs with company from entry name
+  Γ£à pinpoint.fetch() throws when the careers_url is not a pinpointhq.com host
+
+36. Provider ΓÇö arbeitnow
+  Γ£à arbeitnow.id is "arbeitnow"
+  Γ£à normalizeArbeitnowJob maps + trims title/url/company/location and converts created_at seconds ΓåÆ ms
+  Γ£à normalizeArbeitnowJob appends "Remote" when remote is true
+  Γ£à normalizeArbeitnowJob yields "Remote" when remote is true and location is absent
+  Γ£à normalizeArbeitnowJob falls back company ΓåÆ entry name ΓåÆ "Arbeitnow"
+  Γ£à normalizeArbeitnowJob drops empty-title / no-url / non-https / relative / off-host / non-object
+  Γ£à normalizeArbeitnowJob omits postedAt when created_at is absent
+  Γ£à arbeitnow.fetch() builds ?page=N URLs itself (ignores links.next) and stops after the short page
+  Γ£à arbeitnow.fetch() passes redirect:"error" on every page (SSRF guard)
+  Γ£à arbeitnow.fetch() aggregates valid jobs across pages (100 + 2, dropping the empty-title row)
+  Γ£à arbeitnow.fetch() honors max_pages (stops at the cap even on a full page)
+  Γ£à arbeitnow.fetch() throws on unexpected API response shape
+
+37. Provider ΓÇö rippling
+  Γ£à rippling.id is "rippling"
+  Γ£à rippling.detect() resolves ats.rippling.com/<slug>/jobs ΓåÆ board API URL
+  Γ£à rippling.detect() derives the slug from the first path segment (no /jobs needed)
+  Γ£à rippling.detect() returns null for non-rippling hosts
+  Γ£à rippling.detect() returns null for non-string careers_url (null and 7)
+  Γ£à rippling.detect() rejects non-https, empty-path, and path-spoofed URLs
+  Γ£à rippling.detect() rejects unsafe slugs (space, dot, leading hyphen)
+  Γ£à rippling.detect() accepts slugs with internal hyphens
+  Γ£à parseRipplingResponse keeps 4 valid postings (drops empty-name / no-url / non-https)
+  Γ£à parseRipplingResponse returns the normalized { title, url, company, location } shape
+  Γ£à parseRipplingResponse maps nameΓåÆtitle, url, company from entry name, workLocation.labelΓåÆlocation
+  Γ£à parseRipplingResponse trims whitespace from name and url
+  Γ£à parseRipplingResponse accepts a bare-string workLocation and yields "" when workLocation is null
+  Γ£à parseRipplingResponse: non-array input ΓåÆ empty result (no crash)
+  Γ£à parseRipplingResponse host-locks the posting url to ats.rippling.com (drops external https URLs)
+  Γ£à rippling.fetch() requests the derived board API URL
+  Γ£à rippling.fetch() passes redirect:"error" to fetchJson (SSRF guard)
+  Γ£à rippling.fetch() returns normalized jobs with company from entry name
+  Γ£à rippling.fetch() throws when the careers_url is not an ats.rippling.com host
+
+38. Provider ΓÇö thehub
+  Γ£à thehub.id is "thehub"
+  Γ£à normalizeHubJob maps title/absoluteJobUrl/company.name/location.address + publishedAt ΓåÆ postedAt
+  Γ£à normalizeHubJob assembles locality/country and appends "Remote" when isRemote
+  Γ£à normalizeHubJob falls back company ΓåÆ entry name ΓåÆ "The Hub" (whitespace-only entry name ignored)
+  Γ£à normalizeHubJob falls back to createdAt and omits postedAt when both dates are absent
+  Γ£à normalizeHubJob host-locks absoluteJobUrl to thehub.io and drops off-host/non-https/no-url/empty-title/non-object
+  Γ£à thehub.fetch() builds ?page=N URLs and stops after the short page
+  Γ£à thehub.fetch() passes redirect:"error" on every page (SSRF guard)
+  Γ£à thehub.fetch() aggregates valid jobs across pages (15 + 2, dropping the empty-title row)
+  Γ£à thehub.fetch() stops at the reported total pages (pages:2) even with a higher max_pages
+  Γ£à thehub.fetch() honors max_pages (stops at the cap even on a full page)
+  Γ£à thehub.fetch() defaults to 3 pages when max_pages is not set
+  Γ£à thehub.fetch() clamps max_pages to the hard cap of 67
+  Γ£à thehub.fetch() throws on unexpected API response shape
+
+39. Provider ΓÇö landingjobs
+  Γ£à landingjobs.id is "landingjobs"
+  Γ£à companyFromUrl humanizes the /at/<slug>/ segment and returns "" for other shapes
+  Γ£à normalizeLandingJob maps title/url, derives company from slug, builds location, parses published_at
+  Γ£à normalizeLandingJob appends "Remote" when remote is true
+  Γ£à normalizeLandingJob falls back company ΓåÆ entry name ΓåÆ "Landing.jobs" (whitespace-only entry name ignored)
+  Γ£à normalizeLandingJob falls back to created_at and omits postedAt when both dates are absent
+  Γ£à normalizeLandingJob host-locks url to landing.jobs and drops off-host/non-https/no-url/empty-title/non-object
+  Γ£à landingjobs.fetch() requests the v1 feed URL
+  Γ£à landingjobs.fetch() passes redirect:"error" (SSRF guard)
+  Γ£à landingjobs.fetch() returns normalized jobs (drops the empty-title row, derives company)
+  Γ£à landingjobs.fetch() throws on a non-array API response
+
+40. Provider - hackernews
+  Γ£à resolveLatestThreadId picks the first matching "Who is hiring?" hit
+  Γ£à resolveLatestThreadId returns null when no thread matches
+  Γ£à resolveLatestThreadId handles null / empty input gracefully
+  Γ£à parseHnComment extracts company and location from pipe-delimited header
+  Γ£à parseHnComment extracts URL from comment text
+  Γ£à parseHnComment strips URLs from the title field
+  Γ£à parseHnComment handles free-form comment, falls back to thread URL
+  Γ£à parseHnComment leaves company/location empty for free-form comments
+  Γ£à parseHnComment decodes HTML entities (company name)
+  Γ£à parseHnComment extracts href URL from anchor tags
+  Γ£à parseHnComment location does not bleed body paragraph text (block tag newline fix)
+  Γ£à parseHnComment finds URL in body paragraph when absent from header line
+  Γ£à parseHnComment returns null for empty / null input
+  Γ£à hackernews.fetch() calls search API then items API
+  Γ£à hackernews.fetch() returns 2 jobs (skips deleted + empty comments)
+  Γ£à hackernews.fetch() maps pipe-delimited company and location
+  Γ£à hackernews.fetch() maps job URL from comment text
+  Γ£à hackernews.fetch() parses created_at to postedAt epoch ms
+  Γ£à hackernews.fetch() falls back to thread URL for comments with no link
+  Γ£à hackernews.fetch() throws when "Who is hiring?" thread not found
+
+40. Provider - himalayas
+  Γ£à himalayas.id is "himalayas"
+  Γ£à himalayas.detect() claims explicit provider config
+  Γ£à himalayas.detect() ignores other provider ids
+  Γ£à parseHimalayasResponse keeps 2 jobs (drops missing/off-host/http/blank-title rows)
+  Γ£à parseHimalayasResponse trims title and companyName
+  Γ£à parseHimalayasResponse joins locationRestrictions
+  Γ£à parseHimalayasResponse maps applicationLink to url
+  Γ£à parseHimalayasResponse converts epoch seconds pubDate -> postedAt ms
+  Γ£à parseHimalayasResponse falls back to guid when applicationLink is missing
+  Γ£à parseHimalayasResponse parses string pubDate -> postedAt
+  Γ£à parseHimalayasResponse empty / non-object payload -> empty result (no crash)
+  Γ£à himalayas.fetch() requests the pinned API URL
+  Γ£à himalayas.fetch() passes redirect:"error" to fetchJson
+  Γ£à provider: himalayas config returns normalized jobs
+
+41. Provider ΓÇö jobicy
+  Γ£à jobicy.id is "jobicy"
+  Γ£à jobicy.detect() claims explicit provider config
+  Γ£à jobicy.detect() ignores other provider ids
+  Γ£à parseJobicyResponse keeps 2 jobs (drops missing/invalid url and empty title)
+  Γ£à parseJobicyResponse maps jobTitle -> title, companyName -> company
+  Γ£à parseJobicyResponse maps url to url
+  Γ£à parseJobicyResponse maps jobGeo to location
+  Γ£à parseJobicyResponse parses pubDate -> postedAt
+  Γ£à parseJobicyResponse parses second job correctly
+  Γ£à parseJobicyResponse empty / non-object payload -> empty result (no crash)
+  Γ£à jobicy.fetch() requests the pinned JSON feed URL
+  Γ£à jobicy.fetch() passes redirect:"error" to fetchJson
+  Γ£à provider: jobicy config returns normalized jobs
+
+42. Provider ΓÇö justjoin
+  Γ£à justjoin.id is "justjoin"
+  Γ£à justjoin.detect() matches job-offers URL
+  Γ£à justjoin.detect() rejects path-spoofed URLs
+  Γ£à justjoin.detect() rejects non-offers API paths
+  Γ£à justjoin parser filters malformed rows
+  Γ£à justjoin parser maps title and URL
+  Γ£à justjoin parser maps company, location, and postedAt
+  Γ£à justjoin.fetch() uses candidate API endpoint
+  Γ£à justjoin.fetch() passes redirect:"error"
+  Γ£à justjoin.fetch() rejects untrusted host
+  Γ£à justjoin parser throws on bad response shape
+
+43. Provider ΓÇö nofluffjobs
+  Γ£à nofluffjobs.id is "nofluffjobs"
+  Γ£à nofluffjobs.detect() matches nofluffjobs.com URL
+  Γ£à nofluffjobs.detect() rejects path-spoofed URLs
+  Γ£à nofluffjobs parser filters malformed rows
+  Γ£à nofluffjobs parser maps title and URL
+  Γ£à nofluffjobs parser maps company, location, and postedAt
+  Γ£à nofluffjobs.fetch() uses search posting API endpoint
+  Γ£à nofluffjobs.fetch() uses POST and redirect:"error"
+  Γ£à nofluffjobs.fetch() rejects untrusted host
+  Γ£à nofluffjobs parser throws on bad response shape
+
+44. openrouter-runner ΓÇö portals drift guard
+  Γ£à runner parsePortals extracts 36 api-companies from the canonical portals schema
+  Γ£à each extracted company has a name and a JSON api endpoint
+  Γ£à runner titleMatches honors title_filter.positive/negative from the canonical schema
+
+45. Scan cooldown filter
+  Γ£à addDays computes date correctly (180 days)
+  Γ£à shouldDedupScanHistoryRow dedups active cooldowns and lets expired ones through
+  Γ£à cooldownFilter active skips same role, substring role, and cross role bucket matches
+  Γ£à cooldownFilter does not skip when cooldown window has expired
+  Γ£à cooldownFilter does not skip on boundary day (today === cooldownUntil)
+  Γ£à cooldownFilter does not match lookalike company (CompanyAlpha vs CompanyA)
+
+XX. Provider ΓÇö jobspresso
+  Γ£à jobspresso.id is "jobspresso"
+  Γ£à jobspresso.detect() claims explicit provider config
+  Γ£à jobspresso.detect() ignores other provider ids
+  Γ£à parseJobspressoFeed keeps valid items and drops malformed ones
+  Γ£à parseJobspressoFeed maps title, url, company, location and postedAt
+  Γ£à jobspresso.fetch() requests the pinned RSS feed
+  Γ£à jobspresso.fetch() passes redirect:"error" to fetchText
+
+47. Provider ΓÇö nodesk
+  Γ£à nodesk.id is "nodesk"
+  Γ£à nodesk.detect() claims explicit provider config
+  Γ£à nodesk.detect() ignores other provider ids
+  Γ£à parseNodeskFeed keeps valid items and drops malformed ones
+  Γ£à parseNodeskFeed maps title, company, location, url and postedAt
+  Γ£à parseNodeskFeed is NaN-safe for invalid dates
+  Γ£à nodesk.fetch() requests the pinned RSS feed
+  Γ£à nodesk.fetch() passes redirect:"error" to fetchText
+
+48. Provider ΓÇö workingnomads
+  Γ£à workingnomads.id is "workingnomads"
+  Γ£à workingnomads exports a fetch() function
+  Γ£à workingnomads.fetch() requests the board-wide feed URL
+  Γ£à workingnomads.fetch() passes redirect:"error" to fetchJson (SSRF guard)
+  Γ£à workingnomads.fetch() keeps 2 valid jobs (drops empty-title + non-absolute-url rows)
+  Γ£à workingnomads.fetch() returns the normalized { title, url, company, location } shape
+  Γ£à workingnomads.fetch() maps title/url and trims company_name + location into the normalized shape
+  Γ£à workingnomads.fetch() trims whitespace from title and url
+  Γ£à workingnomads.fetch() falls back to entry.name when company_name is empty
+  Γ£à workingnomads.fetch() yields empty location when location is absent
+  Γ£à workingnomads.fetch() defaults company to "Working Nomads" when company_name and entry.name are both missing
+  Γ£à workingnomads.fetch() returns [] for an empty feed
+  Γ£à workingnomads.fetch() throws on a non-array API response
+
+49. Provider ΓÇö 4dayweek
+  Γ£à 4dayweek.id is "4dayweek"
+  Γ£à normalize4dwJob maps title, builds /job/<slug> url, company_name, location, posted(seconds)ΓåÆms
+  Γ£à normalize4dwJob appends "Remote" when work_arrangement is "remote"
+  Γ£à normalize4dwJob falls back company ΓåÆ company.name ΓåÆ entry name ΓåÆ "4 Day Week" (whitespace-only ignored)
+  Γ£à normalize4dwJob omits postedAt when posted is absent or non-numeric (NaN-safe)
+  Γ£à normalize4dwJob drops expired / empty-title / no-slug / unsafe-slug / non-object
+  Γ£à 4dayweek.fetch() builds ?page=N URLs and stops when has_more is false
+  Γ£à 4dayweek.fetch() passes redirect:"error" on every page (SSRF guard)
+  Γ£à 4dayweek.fetch() aggregates valid jobs across pages (25 + 2, dropping the empty-title row)
+  Γ£à 4dayweek.fetch() honors max_pages (stops at the cap even when has_more is true)
+  Γ£à 4dayweek.fetch() throws on unexpected API response shape (no jobs array)
+
+49. Plugin engine (contract + sandbox + firewall)
+  Γ£à manifest with humanInTheLoop:false is rejected
+  Γ£à manifest with an apply/submit hook is rejected (no auto-submit)
+  Γ£à reserved env (GEMINI_API_KEY) in requiredEnv is rejected
+  Γ£à AWS_* env is rejected (reserved prefix)
+  Γ£à keyed plugin without allowedHosts is rejected
+  Γ¥î valid keyed manifest should be accepted
+  Γ£à entry escaping the plugin directory is rejected (traversal guard)
+  Γ£à manifest id must equal the directory name
+  Γ£à unknown apiVersion is rejected (forward-compat gate)
+  Γ£à mergeProviderPlugins is a no-op when config/plugins.yml is absent
+  Γ£à no .env is read / no env mutation when plugins.yml is absent (byte-identical guarantee)
+Γùç injected env (0) from .env // tip: Γîÿ override existing { override: true }
+  Γ£à a keyed provider plugin is detect-exempt (detect() forced to null)
+  Γ£à an enabled-but-missing-key provider plugin registers an actionable stub that throws
+  Γ£à a plugin can never shadow a same-id core provider (core wins id collision)
+  Γ£à an enabled keyed provider plugin (key present) is merged, runnable, and detect-exempt
+  Γ£à ctx.env is frozen and scoped to declared keys only
+  Γ£à ctx.settings passes the non-secret config block (frozen)
+  Γ£à ctx.fetch rejects non-HTTPS URLs
+  Γ£à ctx.fetch rejects a host not in allowedHosts
+  Γ£à ctx.fetch follows a redirect to an allowlisted host
+  Γ£à ctx.fetch strips Authorization across a hostname change
+  Γ£à ctx.fetch blocks a redirect hop to a private/SSRF address (10.0.0.1)
+  Γ£à isBlockedIp rejects metadata/private/loopback, allows public
+  Γ£à allowsLocalhost requires a non-empty allowedHosts
+  Γ£à an IP-literal allowedHost is rejected (use hostnames)
+  Γ£à a metadata/internal allowedHost is rejected
+  Γ£à lock: unchanged plugin diffs as match
+  Γ£à lock: file change without a version bump = drift-nobump (rug-pull signal)
+  Γ£à lock: file change WITH a version bump = legit-update
+  Γ£à lock: a widened allowedHosts = surface-widened (re-consent)
+  Γ£à lockGate BLOCKS a local plugin whose files changed without a version bump (rug-pull)
+  Γ£à lock: hashPluginTree refuses to hash a symlink (no follow)
+  Γ£à registry: shipped plugins-registry.json validates clean
+  Γ£à registry: a well-formed entry validates
+  Γ£à registry: name must start with career-ops-plugin-
+  Γ£à registry: a reserved/core env var is rejected
+  Γ£à install: owner/career-ops-plugin-foo parses to id "foo"
+  Γ£à install: refuses a non-GitHub / ext:: repo URL (clone-RCE guard)
+  Γ£à install: refuses a repo not named career-ops-plugin-*
+  Γ£à audit: flags child_process + bare-dep + global fetch in a community plugin
+  Γ£à audit: the plugin template is clean
+  Γ£à skill: bundled notion skill loads (source=bundled, no injection flags)
+  Γ£à skill: a prompt-injection phrase is flagged at load time
+  Γ£à registry: a plugins/ plugin classifies as bundled (from filesystem, not the lock)
+  Γ£à a plugin with a malformed manifest.json is skipped, not crashed
+  Γ£à formatPipelineOffer neutralizes newline injection from plugin-returned jobs (web-contract safe)
+  Γ£à all 3 bundled reference plugins discovered (apify, gmail, notion)
+  Γ£à every bundled plugin entry imports cleanly with a default hook export
+  Γ£à no bundled plugin imports child_process/playwright, recursively (no-spawn / HITL guard)
+  Γ£à shipped plugin artifacts (README/manifests/code/config) leak no revenue/moat wording (firewall)
+  Γ£à plugins/, plugins.mjs, config/plugins.example.yml registered as SYSTEM paths
+  Γ£à config/plugins.yml + plugins.local/ registered as USER paths (never auto-updated)
+
+==================================================
+≡ƒôè Results: 843 passed, 3 failed, 1 warnings
+≡ƒö┤ TESTS FAILED ΓÇö do NOT push/merge until fixed
+
