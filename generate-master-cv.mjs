@@ -239,6 +239,9 @@ for (const [key, val] of Object.entries(responseData.html)) {
   compiledHtml = compiledHtml.replaceAll(`{{${key}}}`, val);
 }
 
+// Clean up optional PHOTO placeholder if not provided
+compiledHtml = compiledHtml.replace(/{{PHOTO}}\n?/g, '');
+
 // Remove empty sections like certifications if empty
 if (!responseData.html.CERTIFICATIONS) {
   compiledHtml = compiledHtml.replace(/<!-- CERTIFICATIONS -->[\s\S]*?<\/div>\s*<\/div>/g, '');

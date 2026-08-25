@@ -29,20 +29,13 @@ Senior Full-Stack Developer with 4.5+ years of experience building enterprise-gr
 ## Work Experience
 
 ### Senior Software Engineer | Sparqal Systems
-**Dec 2025 – Present** · Surat, India (Remote)
+**May 2025 – Present** · Surat, India (Remote)
 
 - Founded a tech agency offering web design, web application development, and AI automation services to SMBs across the world.
 - Architected and built **Sparqal Orbit** — a multi-tenant SaaS platform for Instagram DM automation and AI-powered content scheduling (Angular, Node.js, DigitalOcean).
 - Delivered full-stack client projects including **V&S Apparel** (multi-tenant e-commerce, Angular + Node.js + MySQL + AWS EC2) with IP-based geo-routing and WhatsApp lead generation and **GreenStream Accounts Pvt. Ltd.** an informative website for Financial and Accounting services.
 - Built internal tools: InnerDesk CRM (React + Node.js + MongoDB), Real Estate CRM, LinkedIn post scheduler, and a multi-agent system for agentic AI.
 - Managed end-to-end delivery: client scoping, UI/UX, development, deployment, and post-launch support.
-
-### Senior Software Engineer | Utterwise Technologies Pvt. Ltd.
-**Aug 2025 – Dec 2025** · Pune, India
-
-- Hired specifically to lead the restructuring of an entire legacy banking platform for JJIT Fintech Pvt. Ltd.
-- Assessed existing architecture and drove the redesign of core banking modules for improved scalability and maintainability.
-- Worked directly with fintech stakeholders to align technical decisions with compliance and business requirements.
 
 ### Senior Software Developer | Xperate Systems Pvt. Ltd.
 **Dec 2022 – May 2025** · Pune, India
